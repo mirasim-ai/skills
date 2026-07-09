@@ -1,0 +1,170 @@
+/* promo-video design system — dark tech theme.
+   Scenes are authored at 1920x1080 CSS px and rendered at DPR 2 (3840x2160).
+   Keep content inside the 96px title-safe margin: the composer zooms up to ~1.14x. */
+
+:root {
+  --bg-0: #04060d;
+  --bg-1: #0a1120;
+  --ink: #e8eef8;
+  --ink-dim: #8fa1b8;
+  --ink-faint: #5b6b80;
+  --cyan: #22d3ee;
+  --indigo: #818cf8;
+  --violet: #c084fc;
+  --green: #4ade80;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --line: rgba(148, 163, 184, 0.16);
+  --grad: linear-gradient(92deg, #22d3ee 0%, #818cf8 55%, #c084fc 100%);
+  --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, "Helvetica Neue", sans-serif;
+  --mono: "SF Mono", Menlo, Monaco, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg-0);
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- backgrounds (stack: .bg-mesh > .bg-grid > .orb) ---------- */
+
+.bg-mesh {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(1100px 700px at 12% -8%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(1000px 800px at 96% 16%, rgba(129, 140, 248, 0.15), transparent 55%),
+    radial-gradient(900px 700px at 55% 118%, rgba(192, 132, 252, 0.13), transparent 58%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+}
+
+.bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(1200px 800px at 50% 42%, #000 30%, transparent 78%);
+}
+
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5;
+}
+.orb.cyan   { background: rgba(34, 211, 238, 0.35); }
+.orb.violet { background: rgba(168, 85, 247, 0.32); }
+.orb.indigo { background: rgba(99, 102, 241, 0.33); }
+
+.stage { position: absolute; inset: 0; padding: 96px; display: flex; flex-direction: column; }
+
+/* ---------- typography ---------- */
+
+.kicker {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 26px; font-weight: 600; letter-spacing: 0.34em;
+  text-transform: uppercase; color: var(--cyan);
+}
+.kicker::before {
+  content: ""; width: 44px; height: 2px; background: var(--grad); border-radius: 2px;
+}
+
+.title-xl { font-size: 128px; font-weight: 800; line-height: 1.12; letter-spacing: -0.01em; }
+.title-lg { font-size: 88px;  font-weight: 800; line-height: 1.16; letter-spacing: -0.01em; }
+.title-md { font-size: 60px;  font-weight: 700; line-height: 1.22; }
+
+.gradient-text {
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.subtitle { font-size: 40px; color: var(--ink-dim); line-height: 1.5; font-weight: 400; }
+.mono { font-family: var(--mono); }
+
+/* ---------- components ---------- */
+
+.card {
+  background: rgba(13, 20, 36, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(2, 6, 16, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.card.glow-edge { position: relative; }
+.card.glow-edge::before {
+  content: ""; position: absolute; inset: -1px; border-radius: 25px; padding: 1px;
+  background: linear-gradient(135deg, rgba(34,211,238,.55), rgba(129,140,248,.25) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 12px 26px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(15, 23, 42, 0.7);
+  font-size: 28px; font-weight: 600; color: var(--ink);
+}
+.badge .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green);
+  box-shadow: 0 0 14px var(--green); }
+.badge.accent { border-color: rgba(34, 211, 238, 0.4); color: var(--cyan); }
+
+/* ---------- terminal / code window ---------- */
+
+.terminal {
+  background: #0b0f19;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(2, 6, 16, 0.7);
+}
+.terminal .bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 20px 24px; background: rgba(148, 163, 184, 0.07);
+  border-bottom: 1px solid var(--line);
+}
+.terminal .bar .d { width: 16px; height: 16px; border-radius: 50%; }
+.terminal .bar .d:nth-child(1) { background: #ff5f57; }
+.terminal .bar .d:nth-child(2) { background: #febc2e; }
+.terminal .bar .d:nth-child(3) { background: #28c840; }
+.terminal .bar .title {
+  margin-left: 16px; font-family: var(--mono); font-size: 24px; color: var(--ink-faint);
+}
+.terminal .body {
+  padding: 36px 44px; font-family: var(--mono); font-size: 30px; line-height: 1.75;
+  color: #c9d6e8; white-space: pre-wrap;
+}
+.terminal .body .p   { color: var(--green); font-weight: 700; }   /* prompt */
+.terminal .body .cmd { color: #e8eef8; font-weight: 600; }
+.terminal .body .dim { color: var(--ink-faint); }
+.terminal .body .cy  { color: var(--cyan); }
+.terminal .body .vi  { color: var(--violet); }
+.terminal .body .am  { color: var(--amber); }
+.terminal .body .gr  { color: var(--green); }
+.terminal .body .cursor {
+  display: inline-block; width: 16px; height: 34px; background: var(--cyan);
+  vertical-align: -6px; box-shadow: 0 0 12px var(--cyan);
+}
+
+/* ---------- misc ---------- */
+
+.row { display: flex; align-items: center; }
+.spacer { flex: 1; }
+
+.watermark {
+  position: absolute; top: 44px; right: 60px;
+  font-family: var(--mono); font-size: 24px; letter-spacing: 0.18em;
+  color: rgba(143, 161, 184, 0.5);
+}
+
+.stat .num { font-size: 96px; font-weight: 800; }
+.stat .lab { font-size: 30px; color: var(--ink-dim); margin-top: 6px; }
+
+.arrow-flow { display: flex; align-items: center; gap: 22px; }
+.arrow-flow .node {
+  padding: 22px 34px; border-radius: 18px; font-size: 32px; font-weight: 700;
+  border: 1px solid var(--line); background: rgba(13, 20, 36, 0.8);
+}
+.arrow-flow .link { font-size: 34px; color: var(--ink-faint); }
